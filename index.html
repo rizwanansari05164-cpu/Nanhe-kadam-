@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>नन्हे कदम - Nanhe Kadam</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;background:#fff9f0;color:#333;padding-bottom:80px}
+header{background:linear-gradient(135deg,#ff6b6b,#ff9f43);color:#fff;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:99}
+h1{margin:0;font-size:1.25rem}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.nav button{border:none;border-radius:12px;padding:8px 3px;color:#fff;font-weight:bold;font-size:.76rem;cursor:pointer}
+.sec{display:none;padding:10px}
+.sec.show{display:block}
+.ttl{text-align:center;font-size:1.05rem;color:#fff;padding:9px;border-radius:10px;margin-bottom:10px;font-weight:bold}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.c{background:#fff;border-radius:14px;padding:10px 4px;text-align:center;border:2px solid #f0e6d8;box-shadow:0 2px 5px rgba(0,0,0,.06)}
+.c:active{background:#ffeaa7;border-color:#ff6b6b}
+.b{font-size:1.6rem;font-weight:bold;color:#ff6b6b}
+.e{font-size:2rem;margin:3px 0}
+.l{font-size:.82rem;font-weight:bold}
+.tg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tc{background:#fff;border-radius:12px;padding:10px;border:1px solid #ddd;font-size:.88rem;line-height:1.6;text-align:center}
+.tc b{display:block;color:#2c73d2;border-bottom:1px solid #eee;margin-bottom:4px}
+.bx{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;border:1px solid #eee}
+.btn{background:#00c9a7;color:#fff;border:none;padding:8px 14px;border-radius:15px;font-weight:bold;margin:4px}
+canvas{background:#1e272e;border-radius:14px;display:block;margin:auto;border:4px solid #ffa801;touch-action:none}
+details{background:#eef6ff;padding:8px;border-radius:8px;margin:6px 0;font-weight:bold}
+</style>
+</head>
+<body>
+
+<header>
+  <div><h1>&#128099; नन्हे कदम</h1><small>Nanhe Kadam &bull; बच्चों की पाठशाला</small></div>
+  <div style="background:#ffe66d;color:#333;padding:5px 12px;border-radius:20px;font-weight:bold" id="st">&#11088; 0</div>
+</header>
+
+<div class="nav">
+  <button style="background:#ff6b6b" onclick="tab('s1')">&#128292;<br>A से Z</button>
+  <button style="background:#ff9f43" onclick="tab('s2')">&#128218;<br>अ से ज्ञ</button>
+  <button style="background:#2c73d2" onclick="tab('s3')">&#128290;<br>1-100 गिनती</button>
+  <button style="background:#845ec2" onclick="tab('s4')">&#10006;<br>2-20 पहाड़े</button>
+  <button style="background:#00c9a7" onclick="tab('s5')">&#129409;<br>सामान्य ज्ञान</button>
+  <button style="background:#f368e0" onclick="tab('s6')">&#127912;<br>स्लेट व रंग</button>
+  <button style="background:#10ac84" onclick="tab('s7')">&#127925;<br>कविता-कहानी</button>
+  <button style="background:#ee5253" onclick="tab('s8')">&#127918;<br>खेल-क्विज़</button>
+</div>
+
+<div id="s1" class="sec show">
+  <div class="ttl" style="background:#ff6b6b">1. अंग्रेज़ी वर्णमाला (A to Z)</div>
+  <div class="g">
+    <div class="c" onclick="say('A for Apple')"><div class="b">A</div><div class="e">&#127822;</div><div class="l">Apple</div></div>
+    <div class="c" onclick="say('B for Ball')"><div class="b">B</div><div class="e">&#9917;</div><div class="l">Ball</div></div>
+    <div class="c" onclick="say('C for Cat')"><div class="b">C</div><div class="e">&#128049;</div><div class="l">Cat</div></div>
+    <div class="c" onclick="say('D for Dog')"><div class="b">D</div><div class="e">&#128054;</div><div class="l">Dog</div></div>
+    <div class="c" onclick="say('E for Elephant')"><div class="b">E</div><div class="e">&#128024;</div><div class="l">Elephant</div></div>
+    <div class="c" onclick="say('F for Fish')"><div class="b">F</div><div class="e">&#128031;</div><div class="l">Fish</div></div>
+    <div class="c" onclick="say('G for Grapes')"><div class="b">G</div><div class="e">&#127815;</div><div class="l">Grapes</div></div>
+    <div class="c" onclick="say('H for House')"><div class="b">H</div><div class="e">&#127968;</div><div class="l">House</div></div>
+    <div class="c" onclick="say('I for Ice Cream')"><div class="b">I</div><div class="e">&#127846;</div><div class="l">Ice Cream</div></div>
+    <div class="c" onclick="say('J for Joker')"><div class="b">J</div><div class="e">&#127183;</div><div class="l">Joker</div></div>
+    <div class="c" onclick="say('K for Kite')"><div class="b">K</div><div class="e">&#129665;</div><div class="l">Kite</div></div>
+    <div class="c" onclick="say('L for Lion')"><div class="b">L</div><div class="e">&#129409;</div><div class="l">Lion</div></div>
+    <div class="c" onclick="say('M for Monkey')"><div class="b">M</div><div class="e">&#128018;</div><div class="l">Monkey</div></div>
+    <div class="c" onclick="say('N for Nest')"><div class="b">N</div><div class="e">&#129722;</div><div class="l">Nest</div></div>
+    <div class="c" onclick="say('O for Orange')"><div class="b">O</div><div class="e">&#127818;</div><div class="l">Orange</div></div>
+    <div class="c" onclick="say('P for Peacock')"><div class="b">P</div><div class="e">&#129434;</div><div class="l">Peacock</div></div>
+    <div class="c" onclick="say('Q for Queen')"><div class="b">Q</div><div class="e">&#128120;</div><div class="l">Queen</div></div>
+    <div class="c" onclick="say('R for Rose')"><div class="b">R</div><div class="e">&#127801;</div><div class="l">Rose</div></div>
+    <div class="c" onclick="say('S for Sun')"><div class="b">S</div><div class="e">&#9728;</div><div class="l">Sun</div></div>
+    <div class="c" onclick="say('T for Tiger')"><div class="b">T</div><div class="e">&#128047;</div><div class="l">Tiger</div></div>
+    <div class="c" onclick="say('U for Umbrella')"><div class="b">U</div><div class="e">&#9730;</div><div class="l">Umbrella</div></div>
+    <div class="c" onclick="say('V for Van')"><div class="b">V</div><div class="e">&#128656;</div><div class="l">Van</div></div>
+    <div class="c" onclick="say('W for Watch')"><div class="b">W</div><div class="e">&#8986;</div><div class="l">Watch</div></div>
+    <div class="c" onclick="say('X for X-mas')"><div class="b">X</div><div class="e">&#127876;</div><div class="l">X-mas</div></div>
+    <div class="c" onclick="say('Y for Yacht')"><div class="b">Y</div><div class="e">&#128741;</div><div class="l">Yacht</div></div>
+    <div class="c" onclick="say('Z for Zebra')"><div class="b">Z</div><div class="e">&#129427;</div><div class="l">Zebra</div></div>
+  </div>
+</div>
+
+<div id="s2" class="sec">
+  <div class="ttl" style="background:#ff9f43">2. हिंदी वर्णमाला (अ से ज्ञ)</div>
+  <div class="g">
+    <div class="c" onclick="say('अ से अनार')"><div class="b">अ</div><div class="e">&#127822;</div><div class="l">अनार</div></div>
+    <div class="c" onclick="say('आ से आम')"><div class="b">आ</div><div class="e">&#129389;</div><div class="l">आम</div></div>
+    <div class="c" onclick="say('इ से इमली')"><div class="b">इ</div><div class="e">&#127807;</div><div class="l">इमली</div></div>
+    <div class="c" onclick="say('ई से ईख')"><div class="b">ई</div><div class="e">&#127883;</div><div class="l">ईख</div></div>
+    <div class="c" onclick="say('उ से उल्लू')"><div class="b">उ</div><div class="e">&#129417;</div><div class="l">उल्लू</div></div>
+    <div class="c" onclick="say('ऊ से ऊन')"><div class="b">ऊ</div><div class="e">&#129526;</div><div class="l">ऊन</div></div>
+    <div class="c" onclick="say('ऋ से ऋषि')"><div class="b">ऋ</div><div class="e">&#129496;</div><div class="l">ऋषि</div></div>
+    <div class="c" onclick="say('ए से एड़ी')"><div class="b">ए</div><div class="e">&#129462;</div><div class="l">एड़ी</div></div>
+    <div class="c" onclick="say('ऐ से ऐनक')"><div class="b">ऐ</div><div class="e">&#128083;</div><div class="l">ऐनक</div></div>
+    <div class="c" onclick="say('ओ से ओखली')"><div class="b">ओ</div><div class="e">&#129379;</div><div class="l">ओखली</div></div>
+    <div class="c" onclick="say('औ से औरत')"><div class="b">औ</div><div class="e">&#128105;</div><div class="l">औरत</div></div>
+    <div class="c" onclick="say('अं से अंगूर')"><div class="b">अं</div><div class="e">&#127815;</div><div class="l">अंगूर</div></div>
+    <div class="c" onclick="say('क से कबूतर')"><div class="b">क</div><div class="e">&#128330;</div><div class="l">कबूतर</div></div>
+    <div class="c" onclick="say('ख से खरगोश')"><div class="b">ख</div><div class="e">&#128007;</div><div class="l">खरगोश</div></div>
+    <div class="c" onclick="say('ग से गमला')"><div class="b">ग</div><div class="e">&#129716;</div><div class="l">गमला</div></div>
+    <div class="c" onclick="say('घ से घर')"><div class="b">घ</div><div class="e">&#127968;</div><div class="l">घर</div></div>
+    <div class="c" onclick="say('च से चम्मच')"><div class="b">च</div><div class="e">&#129348;</div><div class="l">चम्मच</div></div>
+    <div class="c" onclick="say('छ से छाता')"><div class="b">छ</div><div class="e">&#9730;</div><div class="l">छाता</div></div>
+    <div class="c" onclick="say('ज से जहाज')"><div class="b">ज</div><div class="e">&#128674;</div><div class="l">जहाज</div></div>
+    <div class="c" onclick="say('झ से झंडा')"><div class="b">झ</div><div class="e">&#128681;</div><div class="l">झंडा</div></div>
+    <div class="c" onclick="say('ट से टमाटर')"><div class="b">ट</div><div class="e">&#127813;</div><div class="l">टमाटर</div></div>
+    <div class="c" onclick="say('ठ से ठेला')"><div class="b">ठ</div><div class="e">&#128722;</div><div class="l">ठेला</div></div>
+    <div class="c" onclick="say('ड से डमरू')"><div class="b">ड</div><div class="e">&#129345;</div><div class="l">डमरू</div></div>
+    <div class="c" onclick="say('ढ से ढक्कन')"><div class="b">ढ</div><div class="e">&#128737;</div><div class="l">ढक्कन</div></div>
+                                                                                                                          
